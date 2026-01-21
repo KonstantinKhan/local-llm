@@ -6,5 +6,5 @@ import kotlinx.serialization.Serializable
 data class OllamaChat(
     val model: String,
     val messages: List<Message>,
-    val stream: Boolean = false,
+    val stream: Boolean = true,
 )

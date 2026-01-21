@@ -6,4 +6,5 @@ import kotlinx.serialization.Serializable
 data class ChatResponse(
     val model: String,
     val message: Message,
+    val done: Boolean? = null,
 )

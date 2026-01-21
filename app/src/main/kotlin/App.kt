@@ -2,10 +2,10 @@ package com.khan366kos.app
 
 import kotlinx.coroutines.runBlocking
 
-fun main(): Unit = runBlocking {
-    val ollamaClient = OllamaClient()
+fun main(args: Array<String>): Unit = runBlocking {
+    val ollamaClient = OllamaClient(args[0])
     val conversationHistory = mutableListOf<Message>()
-    val model = "qwen3-coder"
+    val model = "qwen2.5:1.5b"
 
     println("=== Ollama Chat ===")
     println("Введите ваш запрос (или 'exit' для выхода)")
@@ -26,13 +26,22 @@ fun main(): Unit = runBlocking {
         val chatRequest = OllamaChat(
             model = model,
             messages = conversationHistory,
-            stream = false
+            stream = true
         )
 
-        val response = ollamaClient.chat(chatRequest)
-        conversationHistory.add(response.message)
+        print("Ассистент: ")
+        val fullContent = StringBuilder()
 
-        println("Ассистент: ${response.message.content}")
+        ollamaClient.chatStream(chatRequest).collect { chunk ->
+            val content = chunk.message.content
+            print(content)
+            System.out.flush()
+            fullContent.append(content)
+        }
+
         println()
+        println()
+
+        conversationHistory.add(Message(role = "assistant", content = fullContent.toString()))
     }
 }
