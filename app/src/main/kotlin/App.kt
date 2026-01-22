@@ -5,7 +5,7 @@ import kotlinx.coroutines.runBlocking
 fun main(args: Array<String>): Unit = runBlocking {
     val ollamaClient = OllamaClient(args[0])
     val conversationHistory = mutableListOf<Message>()
-    val model = "qwen2.5:1.5b"
+    val model = "qwen3:30b"
 
     println("=== Ollama Chat ===")
     println("Введите ваш запрос (или 'exit' для выхода)")
@@ -21,12 +21,17 @@ fun main(args: Array<String>): Unit = runBlocking {
             break
         }
 
+        println()
+
+//        conversationHistory.add(Message("system", content = systemPrompts))
+
         conversationHistory.add(Message(role = "user", content = userInput))
 
-        val chatRequest = OllamaChat(
+        val chatRequest = OllamaChatRequest(
             model = model,
             messages = conversationHistory,
-            stream = true
+            stream = true,
+//            options = Options(temperature = 0.2)
         )
 
         print("Ассистент: ")

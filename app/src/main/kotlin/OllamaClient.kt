@@ -45,15 +45,15 @@ class OllamaClient(
             accept(ContentType.Application.Json)
         }.body<OllamaResponse>()
 
-    suspend fun chat(request: OllamaChat) =
+    suspend fun chat(request: OllamaChatRequest) =
         httpClient.post("http://localhost:11434/api/chat") {
             contentType(ContentType.Application.Json)
             setBody(request)
             accept(ContentType.Application.Json)
         }.body<ChatResponse>()
 
-    fun chatStream(request: OllamaChat): Flow<ChatResponse> = flow {
-        httpClient.preparePost("http://$host:11434/api/chat") {
+    fun chatStream(request: OllamaChatRequest): Flow<ChatResponse> = flow {
+        httpClient.preparePost("http://localhost:11434/api/chat") {
             contentType(ContentType.Application.Json)
             setBody(request)
             accept(ContentType("application", "x-ndjson"))
