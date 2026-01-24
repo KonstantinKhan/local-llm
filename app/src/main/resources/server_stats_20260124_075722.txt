@@ -1,0 +1,74 @@
+=== СБОР СТАТИСТИКИ СЕРВЕРА ===
+Время: Sat Jan 24 07:57:22 UTC 2026
+
+=== 1. ИНФОРМАЦИЯ О СИСТЕМЕ ===
+Linux KhanVPN 5.15.0-152-generic #162-Ubuntu SMP Wed Jul 23 09:48:42 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+
+=== 2. ЗАГРУЗКА CPU ===
+
+=== 3. ПАМЯТЬ ===
+               total        used        free      shared  buff/cache   available
+Mem:           934Mi       536Mi        67Mi       3.0Mi       330Mi       244Mi
+Swap:             0B          0B          0B
+
+=== 4. ДИСКОВОЕ ПРОСТРАНСТВО ===
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs            94M  1.2M   93M   2% /run
+/dev/xvda2      9.3G  8.8G   89M 100% /
+tmpfs           468M     0  468M   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+/dev/xvda1      537M  6.1M  531M   2% /boot/efi
+overlay         9.3G  8.8G   89M 100% /var/lib/docker/overlay2/43bd1d87235c5a1a1347fcae6ceddf64bbd4811cd4b00b8c3f095085de98d740/merged
+tmpfs            94M  4.0K   94M   1% /run/user/0
+
+=== 5. ТОП-10 ПРОЦЕССОВ ПО CPU ===
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root     2575195  0.5  1.0  16448  9904 ?        Ss   07:57   0:00 sshd: root [priv]
+root     2575193  0.3  1.0  16448  9764 ?        Ss   07:57   0:00 sshd: root [priv]
+root     2574539  0.2  0.0      0     0 ?        I    07:53   0:00 [kworker/0:3-events]
+root     2568269  0.1  0.0      0     0 ?        I    06:51   0:05 [kworker/0:0-wg-crypt-wg0]
+root     2569303  0.1  0.0      0     0 ?        I    07:14   0:04 [kworker/0:1-wg-crypt-wg0]
+root           1  0.0  1.1 167692 11168 ?        Ss    2025   5:51 /sbin/init
+root           2  0.0  0.0      0     0 ?        S     2025   0:00 [kthreadd]
+root           3  0.0  0.0      0     0 ?        I<    2025   0:00 [rcu_gp]
+root           4  0.0  0.0      0     0 ?        I<    2025   0:00 [rcu_par_gp]
+root           5  0.0  0.0      0     0 ?        I<    2025   0:00 [slub_flushwq]
+
+=== 6. ТОП-10 ПРОЦЕССОВ ПО ПАМЯТИ ===
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+1000        1333  0.0 21.1 32878060 202308 ?     Sl    2025  73:38 node /usr/local/bin/n8n
+root         352  0.0  7.8 224200 75116 ?        S<s   2025  21:46 /lib/systemd/systemd-journald
+1000        1497  0.0  7.1 21704008 68492 ?      Sl    2025  69:45 node --disallow-code-generation-from-strings --disable-proto=delete /usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+task-runner@file+packages+@n8n+task-runner_@opentelemetry+api@1.9.0_@opentelemetry_ed485fa0b1a1326123453df64763fbdd/node_modules/@n8n/task-runner/dist/start.js
+root         387  0.0  2.8 289316 27100 ?        SLsl  2025   6:41 /sbin/multipathd -d -s
+root         874  0.0  2.5 1896784 24392 ?       Ssl   2025  14:25 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+root     1829792  0.0  2.1 1776632 20148 ?       Ssl  Jan09   0:54 /usr/lib/snapd/snapd
+www-data 2356492  0.0  1.6  72896 15348 ?        S    Jan19   0:11 nginx: worker process
+root         750  0.0  1.4 1728392 13596 ?       Ssl   2025  10:37 /usr/bin/containerd
+root         679  0.0  1.2  32808 12340 ?        Ss    2025   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+root         802  0.0  1.2 109796 12328 ?        Ssl   2025   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+
+=== 7. СЕТЕВЫЕ СОЕДИНЕНИЯ (ТОП-20) ===
+Netid State  Recv-Q Send-Q Local Address:Port    Peer Address:Port Process                                                     
+udp   UNCONN 0      0      127.0.0.53%lo:53           0.0.0.0:*     users:(("systemd-resolve",pid=662,fd=13))                  
+udp   UNCONN 0      0            0.0.0.0:51820        0.0.0.0:*                                                                
+udp   UNCONN 0      0               [::]:51820           [::]:*                                                                
+tcp   LISTEN 0      4096   127.0.0.53%lo:53           0.0.0.0:*     users:(("systemd-resolve",pid=662,fd=14))                  
+tcp   LISTEN 0      128          0.0.0.0:22           0.0.0.0:*     users:(("sshd",pid=770,fd=3))                              
+tcp   LISTEN 0      511          0.0.0.0:80           0.0.0.0:*     users:(("nginx",pid=2356492,fd=7),("nginx",pid=810,fd=7))  
+tcp   LISTEN 0      4096       127.0.0.1:5678         0.0.0.0:*     users:(("docker-proxy",pid=1319,fd=7))                     
+tcp   LISTEN 0      511          0.0.0.0:443          0.0.0.0:*     users:(("nginx",pid=2356492,fd=6),("nginx",pid=810,fd=6))  
+tcp   ESTAB  0      0      193.42.112.16:22    177.236.145.94:40699 users:(("sshd",pid=2574877,fd=4),("sshd",pid=2574876,fd=4))
+tcp   ESTAB  0      0      193.42.112.16:22    77.222.105.194:49557 users:(("sshd",pid=2569305,fd=4))                          
+tcp   ESTAB  0      0      193.42.112.16:22     188.166.29.24:49492 users:(("sshd",pid=2575194,fd=4),("sshd",pid=2575193,fd=4))
+tcp   ESTAB  0      0      193.42.112.16:22     91.202.233.33:42438 users:(("sshd",pid=2575196,fd=4),("sshd",pid=2575195,fd=4))
+tcp   LISTEN 0      128             [::]:22              [::]:*     users:(("sshd",pid=770,fd=4))                              
+
+=== 8. ПОСЛЕДНИЕ ОШИБКИ В ЛОГАХ ===
+
+=== 9. АКТИВНЫЕ ПОЛЬЗОВАТЕЛИ ===
+root     pts/0        2026-01-24 07:15 (77.222.105.194)
+root     pts/1        2026-01-24 07:57 (77.222.105.194)
+
+=== 10. UPTIME И LOAD AVERAGE ===
+ 07:57:23 up 51 days, 13:46,  2 users,  load average: 0.00, 0.00, 0.00
+

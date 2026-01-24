@@ -1,6 +1,28 @@
 package com.khan366kos.app
 
 import kotlinx.coroutines.runBlocking
+import java.io.File
+
+fun loadServerStats(): String? {
+    // Try to find the stats file in resources
+    val fileName = "server_stats_20260124_075722.txt"
+    val classLoader = Thread.currentThread().contextClassLoader
+    val resourceStream = classLoader.getResourceAsStream(fileName)
+
+    return if (resourceStream != null) {
+        resourceStream.bufferedReader().use { reader ->
+            reader.readText()
+        }
+    } else {
+        // If not found in resources, try to read from the file system
+        val file = File("src/main/resources/$fileName")
+        if (file.exists()) {
+            file.readText()
+        } else {
+            null
+        }
+    }
+}
 
 fun main(args: Array<String>): Unit = runBlocking {
     val ollamaClient = OllamaClient(args[0])
@@ -8,7 +30,7 @@ fun main(args: Array<String>): Unit = runBlocking {
     val model = "qwen3:30b"
 
     println("=== Ollama Chat ===")
-    println("Введите ваш запрос (или 'exit' для выхода)")
+    println("Введите ваш запрос (или 'exit' для выхода, или 'load-stats' для загрузки статистики сервера)")
     println()
 
     while (true) {
@@ -21,9 +43,29 @@ fun main(args: Array<String>): Unit = runBlocking {
             break
         }
 
+        // Check if user wants to load server stats
+        if (userInput.equals("load-stats", ignoreCase = true)) {
+            println("Загрузка статистики сервера...")
+            val statsContent = loadServerStats()
+
+            if (statsContent != null) {
+                println("Статистика сервера:")
+                println(statsContent)
+
+                // Add the stats as a system message to the conversation
+                conversationHistory.add(Message(role = "system", content = "Статистика сервера:\n\n$statsContent"))
+
+                println("Статистика сервера добавлена в историю чата.")
+            } else {
+                println("Не удалось загрузить файл статистики сервера.")
+            }
+            println()
+            continue
+        }
+
         println()
 
-//        conversationHistory.add(Message("system", content = systemPrompts))
+        conversationHistory.add(Message("system", content = systemPromptAnalyser))
 
         conversationHistory.add(Message(role = "user", content = userInput))
 
@@ -31,7 +73,7 @@ fun main(args: Array<String>): Unit = runBlocking {
             model = model,
             messages = conversationHistory,
             stream = true,
-//            options = Options(temperature = 0.2)
+            options = Options(temperature = 1.5)
         )
 
         print("Ассистент: ")
