@@ -27,7 +27,7 @@ fun loadServerStats(): String? {
 fun main(args: Array<String>): Unit = runBlocking {
     val ollamaClient = OllamaClient(args[0])
     val conversationHistory = mutableListOf<Message>()
-    val model = "qwen3:30b"
+    val model = "qwen3-coder"
 
     println("=== Ollama Chat ===")
     println("Введите ваш запрос (или 'exit' для выхода, или 'load-stats' для загрузки статистики сервера)")
@@ -65,7 +65,7 @@ fun main(args: Array<String>): Unit = runBlocking {
 
         println()
 
-        conversationHistory.add(Message("system", content = systemPromptAnalyser))
+        conversationHistory.add(Message("system", content = systemPromptBackendDeveloper))
 
         conversationHistory.add(Message(role = "user", content = userInput))
 
