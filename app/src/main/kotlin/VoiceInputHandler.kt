@@ -8,10 +8,10 @@ class VoiceInputHandler(
 ) {
     suspend fun captureVoiceInput(): String? {
         return try {
-            println("🎤 Запись... (говорите, запись остановится автоматически через 10 секунд)")
+            println("🎤 Запись... (говорите, запись остановится автоматически через 20 секунд)")
 
             // Record audio (10 seconds max)
-            val audioFile = audioRecorder.recordAudio(10)
+            val audioFile = audioRecorder.recordAudio(20)
 
             println("🔄 Транскрибирование...")
 
