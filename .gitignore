@@ -43,3 +43,4 @@ bin/
 
 ### Mac OS ###
 .DS_Storemodels/ggml-base.bin
+/models/ggml-base.bin
