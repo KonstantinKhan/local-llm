@@ -12,8 +12,15 @@ dependencies {
     implementation(libs.ktor.serialization.json)
 
     implementation(libs.logback.classic)
+
+    implementation(libs.whisper.jni)
 }
 
 application {
     mainClass = "com.khan366kos.app.AppKt"
+}
+
+tasks.named<JavaExec>("run") {
+    workingDir = rootProject.projectDir
+    standardInput = System.`in`
 }
